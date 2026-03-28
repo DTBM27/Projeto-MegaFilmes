@@ -1,15 +1,15 @@
 import 'dart:convert';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:http/http.dart' as http;
 import '../models/modelo_filme.dart';
 
-// Consumo de API Pública (TMDB)
 class ServicoFilmes {
-  final String _chaveApi = 'a20ebfe62260af0be818bf0ca9437cf9';
   static const String _baseUrl = 'https://api.themoviedb.org/3';
 
   Future<List<Filme>> buscarFilmesPopulares(int pagina) async {
+    final chaveApi = dotenv.env['TMDB_API_KEY'] ?? '';
     final Uri url = Uri.parse(
-      '$_baseUrl/movie/popular?api_key=$_chaveApi&language=pt-BR&page=$pagina',
+      '$_baseUrl/movie/popular?api_key=$chaveApi&language=pt-BR&page=$pagina',
     );
 
     try {

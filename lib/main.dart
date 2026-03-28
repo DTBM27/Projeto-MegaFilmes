@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:provider/provider.dart';
 
@@ -11,9 +12,9 @@ import 'screens/tela_login.dart';
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
+  await dotenv.load(fileName: '.env');
   await Hive.initFlutter();
 
-  // Requisito: Login Local e Sistema de Favoritos (usa Hive)
   await Hive.openBox('users');
   await Hive.openBox('settings');
   await Hive.openBox('favoritos');
@@ -26,7 +27,6 @@ class MeuAppFilmes extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    //Gerência de Estado com Provider
     return MultiProvider(
       providers: [
         ChangeNotifierProvider(create: (_) => ProvedorFilmes()),
@@ -36,7 +36,6 @@ class MeuAppFilmes extends StatelessWidget {
       child: MaterialApp(
         title: 'MegaFilmes',
         debugShowCheckedModeBanner: false,
-        // Interface e Usabilidade (Tema Dark)
         theme: ThemeData(
           brightness: Brightness.dark,
           primarySwatch: Colors.red,
@@ -51,8 +50,6 @@ class MeuAppFilmes extends StatelessWidget {
             brightness: Brightness.dark,
           ),
         ),
-
-        //Telas Mínimas (Login, Cadastro, Home)
         home: const TelaLogin(),
       ),
     );
